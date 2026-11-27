@@ -77,6 +77,15 @@ menubutton.toolbar-button > button:hover, menubutton.toolbar-button > button:che
 """
 
 
+def _detach(widget):
+    """Takes a kept-alive terminal out of its parent (an Overlay has no remove())."""
+    parent = widget.get_parent()
+    if isinstance(parent, Gtk.Overlay) and parent.get_child() is widget:
+        parent.set_child(None)
+    elif parent is not None:
+        parent.remove(widget)
+
+
 def _rgba(hex_color, alpha=1.0):
     c = Gdk.RGBA()
     c.parse(hex_color)
@@ -1554,7 +1563,7 @@ class Hub:
             # Terminals are kept alive: only taken out of the view.
             for p in self.projects:
                 if p.terminal.get_parent() is not None and p.terminal.get_ancestor(Gtk.Box) is child:
-                    p.terminal.get_parent().remove(p.terminal)
+                    _detach(p.terminal)
             self.detail.remove(child)
             child = nxt
         self.detail.append(view)
@@ -1590,8 +1599,7 @@ class Hub:
         box.append(self._session_header(p.name, session, "terminal ouvert" if p.is_running else "terminal fermé",
                                         lambda: terminal.open_in(p.folder)))
         overlay = Gtk.Overlay(vexpand=True)
-        if p.terminal.get_parent():
-            p.terminal.get_parent().remove(p.terminal)
+        _detach(p.terminal)
         overlay.set_child(p.terminal)
         if not p.is_running and p.tty is None and p.has_been_started:
             closed = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, halign=Gtk.Align.CENTER,

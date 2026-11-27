@@ -89,6 +89,8 @@ class Hub:
     settle_duration = 0.25
     drag_start_distance = 4
     drag_scale = 1.03
+    drag_shadow_opacity = 0.6
+    drag_shadow_radius = 10
     drop_target_opacity = 0.14
     position_font_size = 10
     position_opacity = 0.45
