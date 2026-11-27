@@ -32,8 +32,20 @@ def black():
 class Snap(App):
     def do_command_line(self, line):
         self.dbus_Debug("hubDemo")
+        if os.environ.get("DRAG_TEST"):
+            GLib.timeout_add(800, self.drag_test)
         GLib.timeout_add(1500, self.shot)
         return 0
+
+    def drag_test(self):
+        # Drags "notes" (unthemed, last) up into the first theme, then checks where it went.
+        lst = self.hub.list
+        lst.begin_drag("row-session-hub-demo-notes")
+        lst.update_drag(-1000)
+        print("drop target", lst.drop_target(), "destination", lst.destination())
+        lst.end_drag()
+        GLib.idle_add(lambda: print("freelance:", [i.obj.project_name for i in self.hub._sections()[0].items]) and False)
+        return False
 
     def shot(self):
         win = self.hub.window
