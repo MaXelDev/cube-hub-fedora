@@ -52,7 +52,7 @@ export default class CubeHubExtension extends Extension {
         this._hit = new St.Widget({reactive: true, track_hover: true});
         this._container.add_child(this._area);
         this._container.add_child(this._hit);
-        Main.layoutManager.addTopChrome(this._container, {trackFullscreen: true});
+        Main.layoutManager.addTopChrome(this._container);   // also over fullscreen windows, like .fullScreenAuxiliary
         this._hit.connect('button-press-event', (a, e) => this._press(e));
         this._hit.connect('button-release-event', (a, e) => this._release(e));
         this._hit.connect('motion-event', (a, e) => this._motion(e));

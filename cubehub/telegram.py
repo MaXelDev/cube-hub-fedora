@@ -274,7 +274,7 @@ def log(event: str, project: Optional[str] = None, text: Optional[str] = None):
 def seconds_since_last_input() -> float:
     try:
         from gi.repository import Gio
-        result = Gio.DBus.session.call_sync("org.gnome.Mutter.IdleMonitor", "/org/gnome/Mutter/IdleMonitor/Core",
+        result = Gio.bus_get_sync(Gio.BusType.SESSION, None).call_sync("org.gnome.Mutter.IdleMonitor", "/org/gnome/Mutter/IdleMonitor/Core",
                                             "org.gnome.Mutter.IdleMonitor", "GetIdletime", None, None,
                                             Gio.DBusCallFlags.NONE, 500, None)
         return result.unpack()[0] / 1000

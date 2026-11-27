@@ -25,7 +25,7 @@ def focus(pid):
     if not isinstance(pid, int):
         return
     from gi.repository import Gio, GLib
-    Gio.DBus.session.call("org.gnome.Shell", "/io/github/CubeHub/Shell", "io.github.CubeHub.Shell", "FocusPid",
+    Gio.bus_get_sync(Gio.BusType.SESSION, None).call("org.gnome.Shell", "/io/github/CubeHub/Shell", "io.github.CubeHub.Shell", "FocusPid",
                           GLib.Variant("(u)", (pid,)), None, Gio.DBusCallFlags.NONE, 2000, None, None)
 
 

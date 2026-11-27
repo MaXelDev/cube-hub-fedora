@@ -7,13 +7,10 @@ project is shown, so Claude keeps working in the background. Their folders are r
 at the next launch they come back and resume their last conversation (`claude --continue`)."""
 from __future__ import annotations
 
-import fcntl
 import math
 import os
 import re
 import signal
-import struct
-import termios
 import time
 import uuid
 import zlib
@@ -137,8 +134,7 @@ def label(text="", css=None, markup=False, xalign=0.0, ellipsize=True):
 def pts_name(fd: int):
     """/dev/pts/N of a pty master (what the session's cube-hook reports as its tty)."""
     try:
-        n = struct.unpack("I", fcntl.ioctl(fd, termios.TIOCGPTN, b"\0\0\0\0"))[0]
-        return f"/dev/pts/{n}"
+        return os.ptsname(fd)
     except OSError:
         return None
 
@@ -1417,8 +1413,14 @@ class Hub:
     # Context menus
 
     def _popup(self, widget, x, y, menu):
+        # Parented to the window's content, not the card: a menu action rebuilds the list,
+        # and a popover whose parent is destroyed crashes GTK.
+        anchor = self.window.get_child()
+        ok, pt = widget.compute_point(anchor, Graphene.Point().init(x, y))
+        if ok:
+            x, y = pt.x, pt.y
         pop = Gtk.PopoverMenu.new_from_model(menu)
-        pop.set_parent(widget)
+        pop.set_parent(anchor)
         pop.set_has_arrow(False)
         pop.set_halign(Gtk.Align.START)
         r = Gdk.Rectangle()
