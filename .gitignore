@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 resources/frames/
+extension/cubehub@maxel/frames
+extension/cubehub@maxel/schemas/gschemas.compiled

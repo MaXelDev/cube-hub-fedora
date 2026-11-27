@@ -1,0 +1,8 @@
+{
+  "uuid": "cubehub@maxel",
+  "name": "Cube Hub",
+  "description": "Le widget et l'icône de Cube Hub : tes sessions Claude Code en cartes, avec un cube animé.",
+  "shell-version": ["48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.cubehub",
+  "url": "https://github.com/Harlo9/cube-hub"
+}
