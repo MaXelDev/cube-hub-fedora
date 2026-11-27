@@ -139,8 +139,13 @@ class App(Gtk.Application):
             self._pending_state = True
             GLib.idle_add(self._send_state)
 
+    def telegram_state(self):
+        return json.loads(self.dbus_GetState())["telegram"]
+
     def _send_state(self):
         self._pending_state = False
+        if self.hub:
+            self.hub.refresh()
         self._emit("StateChanged", self.dbus_GetState())
         return False
 
