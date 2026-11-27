@@ -45,15 +45,14 @@ export default class CubeHubExtension extends Extension {
         this._widget = new Widget(this.cardFrames, this._cube);
 
         // The whole drawing (cards + halo margin) never catches the mouse; only `_hit`,
-        // kept on the cards' area, does: elsewhere, clicks reach the windows below.
+        // kept on the cards' area, does (GNOME 50 input = reactive actors): elsewhere, clicks reach the windows below.
         this._container = new St.Widget({reactive: false, visible: false});
         this._area = new St.DrawingArea({reactive: false});
         this._area.connect('repaint', a => this._paint(a));
         this._hit = new St.Widget({reactive: true, track_hover: true});
         this._container.add_child(this._area);
         this._container.add_child(this._hit);
-        Main.layoutManager.addTopChrome(this._container, {affectsInputRegion: false, trackFullscreen: true});
-        Main.layoutManager.trackChrome(this._hit, {affectsInputRegion: true});
+        Main.layoutManager.addTopChrome(this._container, {trackFullscreen: true});
         this._hit.connect('button-press-event', (a, e) => this._press(e));
         this._hit.connect('button-release-event', (a, e) => this._release(e));
         this._hit.connect('motion-event', (a, e) => this._motion(e));
@@ -100,7 +99,6 @@ export default class CubeHubExtension extends Extension {
         this._menuSource?.destroy();
         this._cube.destroy();
         this._indicator.destroy();
-        Main.layoutManager.untrackChrome(this._hit);
         Main.layoutManager.removeChrome(this._container);
         this._container.destroy();
         this._settings = this._indicator = this._container = this._area = this._hit = null;
