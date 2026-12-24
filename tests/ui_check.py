@@ -59,7 +59,7 @@ def shot(view, name):
 
 def js(view, code):
     result, e = [], QEventLoop()
-    view.page().runJavaScript(code, 0, lambda r: (result.append(r), e.quit()))
+    view.page().runJavaScript(f"JSON.stringify({code})", 0, lambda r: (result.append(json.loads(r) if r else None), e.quit()))
     QTimer.singleShot(5000, e.quit)
     e.exec()
     return result[0] if result else "TIMEOUT"
@@ -89,4 +89,11 @@ if __name__ == "__main__":
     prefs.set("widgetCollapsed", True)
     wait(1)
     shot(app.widget.view, "widget-collapsed")
+    for page in ("general", "widget", "sounds", "hub", "telegramConnection", "telegramNotifications", "telegramCommands"):
+        app.open_settings(page)
+        wait(1.2)
+        shot(app.settings_window.view, f"settings-{page}")
+    app.open_welcome()
+    wait(1.5)
+    shot(app.welcome.view, "welcome")
     os._exit(0)

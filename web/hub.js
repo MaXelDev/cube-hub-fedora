@@ -304,14 +304,14 @@ function terminalOf(id) {
     term.loadAddon(new WebLinksAddon.WebLinksAddon((e, url) => cube.send('openUrl', url)));
     term.loadAddon(new Unicode11Addon.Unicode11Addon());
     term.unicode.activeVersion = '11';
-    term.onData(text => cube.send('input', id, text));
+    term.onData(text => t.replaying || cube.send('input', id, text));
     term.onResize(({cols, rows}) => cube.send('size', id, cols, rows));
     term.attachCustomKeyEventHandler(ev => terminalKey(ev, id, term));
     box.addEventListener('contextmenu', ev => {     // like Windows Terminal: copy the selection, else paste
         ev.preventDefault();
         copy(term) || cube.send('paste', id);
     });
-    t = {box, term, fit, opened: false, timer: 0};
+    t = {box, term, fit, opened: false, replaying: false, timer: 0};
     terminals.set(id, t);
     return t;
 }
@@ -528,6 +528,12 @@ cube.on('state', value => {
 cube.on('output', ([id, text]) => {
     const t = terminalOf(id);
     t.term.write(text, () => sendScreen(id, t));
+});
+// After a reload: what the terminal was showing. It must not answer again the questions in it.
+cube.on('replay', ([id, text]) => {
+    const t = terminalOf(id);
+    t.replaying = true;
+    t.term.write(text, () => (t.replaying = false));
 });
 cube.on('reset', id => {
     const t = terminalOf(id);

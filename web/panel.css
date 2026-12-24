@@ -1,0 +1,67 @@
+:root { --ok: #3FBF6E; --bad: #F07A34; --line: rgba(255, 255, 255, .08); --secondary: #98989F; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; background: #161618; color: #F2F2F4; font: 13px "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  user-select: none; cursor: default; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid rgba(110, 180, 245, .7); outline-offset: 1px; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: #3A3A3C; border-radius: 4px; }
+aside { width: 180px; flex: none; padding: 10px; background: #0E0E10; border-right: 1px solid var(--line); }
+aside[hidden] { display: none; }
+aside h4 { margin: 14px 8px 4px; font-size: 11px; font-weight: 600; color: var(--secondary); }
+aside button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border: 0; border-radius: 7px;
+  background: none; text-align: left; }
+aside button:hover { background: rgba(255, 255, 255, .05); }
+aside button.selected { background: rgba(255, 255, 255, .11); }
+aside i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+main { flex: 1; min-width: 0; overflow: auto; padding: 14px 22px 24px; }
+h3 { margin: 16px 4px 7px; font-size: 13px; font-weight: 600; }
+.group { background: rgba(255, 255, 255, .045); border: 1px solid var(--line); border-radius: 10px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 13px; min-height: 42px; }
+.row + .row { border-top: 1px solid var(--line); }
+.lead { align-self: flex-start; }
+.label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.label:empty { display: none; }
+.sub { color: var(--secondary); font-size: 12px; margin-top: 2px; line-height: 1.4; }
+.ok .main { color: var(--ok); }
+.bad .main { color: var(--bad); }
+.muted .main { color: var(--secondary); }
+.bold .main { font-weight: 600; }
+.mono { font-family: "Cascadia Mono", Consolas, monospace; user-select: text; }
+.footer { display: flex; align-items: center; gap: 12px; margin: 7px 4px 0; font-size: 12px; color: var(--secondary); }
+.footer span { flex: 1; }
+.btn { background: #323236; border: 0; border-radius: 6px; padding: 5px 12px; white-space: nowrap; }
+.btn:hover { background: #404045; }
+.btn.main { background: #2F7FD0; }
+.btn.main:hover { background: #3D8EE0; }
+.btn.danger { color: #FF6B60; }
+.btn.icon { background: none; padding: 3px 7px; }
+.btn.icon:hover { background: rgba(255, 255, 255, .1); }
+:disabled { opacity: .4; }
+select, input[type=text], input[type=password] { background: #0E0E10; border: 1px solid rgba(255, 255, 255, .14); border-radius: 6px;
+  padding: 5px 8px; }
+.entry { display: flex; gap: 8px; flex: 1; min-width: 0; }
+.entry input { flex: 1; min-width: 80px; }
+.digits { flex: none; }
+.digits input { width: 96px; flex: none; font-family: "Cascadia Mono", Consolas, monospace; }
+.switch { appearance: none; width: 38px; height: 21px; border-radius: 99px; background: #48484C; position: relative; margin: 0;
+  transition: background .15s; flex: none; }
+.switch::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%;
+  background: #FFF; transition: transform .15s; }
+.switch:checked { background: var(--ok); }
+.switch:checked::after { transform: translateX(17px); }
+.slider { display: flex; align-items: center; gap: 8px; }
+.slider input { width: 130px; accent-color: #6EB4F5; }
+.slider output { width: 42px; text-align: right; font-size: 12px; color: var(--secondary); }
+.spinner { width: 15px; height: 15px; border: 2px solid #48484C; border-top-color: #FFF; border-radius: 50%;
+  animation: turn .8s linear infinite; flex: none; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.qr { background: #FFF; border-radius: 8px; padding: 10px; margin: auto; line-height: 0; }
+.intro { display: flex; gap: 16px; align-items: flex-start; padding: 8px 4px 6px; }
+.intro img { width: 64px; height: 64px; object-fit: contain; }
+.intro h2 { margin: 2px 0 6px; font-size: 19px; }
+details { padding: 10px 13px; border-top: 1px solid var(--line); }
+details pre { max-height: 160px; overflow: auto; font-size: 11px; margin: 8px 0 0; }
+.buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

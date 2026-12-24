@@ -361,7 +361,7 @@ class Hub:
         self.refresh()
         for p in self.projects:
             if p.terminal.history:
-                self.view.push("output", [p.id, p.terminal.history])
+                self.view.push("replay", [p.id, p.terminal.history])
 
     def _page_crashed(self, *_):
         self.view.is_ready = False
