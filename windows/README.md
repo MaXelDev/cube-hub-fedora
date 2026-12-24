@@ -1,25 +1,11 @@
 # Cube Hub pour Windows
 
-Tes sessions Claude Code en un coup d'œil : un petit cube animé toujours visible (bleu quand Claude bosse, orange quand
-il attend ta réponse, vert quand c'est fini) et une fenêtre, le **Cube Hub**, où chaque projet a son propre terminal
-Claude.
+La version Windows de [Cube Hub](../README.md). Présentation et installation : README principal.
 
-Portage Windows de [Cube Hub](https://github.com/Harlo9/cube-hub) (macOS, par Harlo9), à partir de
-[la version Fedora](https://github.com/MaXelDev/cube-hub-fedora). Licence MIT.
+![Le Cube Hub sous Windows](docs/hub.png)
 
-## Installer
-
-Il faut Windows 10 (1809) ou 11, [Claude Code](https://claude.com/claude-code) et Python 3.12 ou plus récent.
-
-```
-python tools/install.py
-```
-
-L'app va dans `%LOCALAPPDATA%\cube-hub` (environ 700 Mo, surtout Qt), sans droits administrateur. Même commande pour
-mettre à jour. Pour l'enlever : Paramètres → Applications → Cube Hub, ou `python tools/install.py --uninstall`.
-
-Au premier lancement, « Brancher Claude Code » ajoute des hooks à `~/.claude/settings.json` (une copie est faite avant,
-le reste du fichier est gardé).
+L'app va dans `%LOCALAPPDATA%\cube-hub` (environ 400 Mo, surtout Qt), ses réglages dans `%APPDATA%\cube-hub`. La
+désinstallation retire les hooks de Claude Code et les secrets Telegram, et garde les réglages.
 
 ## Raccourcis
 
@@ -52,6 +38,10 @@ python -m venv .venv
 .venv\Scripts\python -m unittest discover tests
 .venv\Scripts\python tests\ui_check.py    # captures dans tests\out, sans rien afficher
 ```
+
+Dans ce dossier, avec Python 3.12 ou plus récent. L'installateur `.exe` se fabrique avec
+`tools\build_installer.py` (il contient son propre Python).
+
 
 - `hook/cube-hook.py` : lancé par Claude Code, note l'état de chaque session dans `~/.cube-widget/sessions`.
 - `cubehub/` : l'app (Python, PySide6). `web/` : ce qui est dessiné (widget, Hub, réglages). Terminaux : ConPTY

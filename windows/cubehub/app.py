@@ -26,7 +26,7 @@ from .sessions import SessionStore, folder_name
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_NAME = "Cube Hub"
-APP_USER_MODEL_ID = "MaXelDev.CubeHub"      # also in tools/shortcut.ps1
+APP_USER_MODEL_ID = "MaXelDev.CubeHub"      # also in tools/installer.iss
 
 MENU_STYLE = """
 QMenu { background: #1C1C1E; color: #FFF; border: 1px solid #3A3A3C; padding: 5px; }

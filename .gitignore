@@ -4,3 +4,4 @@ resources/frames/
 extension/cubehub@maxel/frames
 extension/cubehub@maxel/schemas/gschemas.compiled
 .claude/
+dist/
