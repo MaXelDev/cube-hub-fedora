@@ -373,7 +373,7 @@ class App:
         if ask and self.hub and self.hub.has_running_projects() and not self.hub.confirm_quit():
             return
         self._quitting = True
-        self.qt.quit()
+        self.qt.exit()      # quit() would give up if a window hides instead of closing
 
     def _hub(self):
         if self.hub is None:
