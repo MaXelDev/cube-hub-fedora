@@ -10,23 +10,28 @@ import {Widget, canvasSize} from './widget.js';
 const canvas = document.getElementById('canvas');
 const cr = new Context(canvas);
 let state = null, mouse = null, ready = false;
-let frame = 0, lastPaint = 0;
+let frame = 0, timer = 0;
+const GLOW_MS = 1000 / 20;
 
+// Each image shown is costly (the window is transparent), so changes wait for the next one planned.
 function repaint() {
-    if (!frame && ready)
+    if (!frame && !timer && ready)
         frame = requestAnimationFrame(paint);
 }
 
-function paint(t) {
+function paint() {
     frame = 0;
-    // The running light alone is smooth enough at 30 images per second (battery).
-    if (t - lastPaint < 30 && widget.isOnlyGlowing()) {
-        repaint();
-        return;
-    }
-    lastPaint = t;
     widget.paint(cr);
-    if (widget.isAnimating())
+    if (!widget.isAnimating())
+        return;
+    // The running light and the breath alone are smooth enough at 20 images per second, and much
+    // lighter for the battery.
+    if (widget.isOnlyGlowing())
+        timer = setTimeout(() => {
+            timer = 0;
+            repaint();
+        }, GLOW_MS - 8);
+    else
         repaint();
 }
 
