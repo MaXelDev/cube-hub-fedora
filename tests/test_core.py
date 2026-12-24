@@ -1,4 +1,10 @@
 """Ports of SessionBoardTests, ClaudeHooksTests and the formatting checks."""
+import os
+import tempfile
+
+# First: the tests never touch the real settings, however they are started.
+os.environ["CUBE_HUB_CONFIG"] = os.environ["CUBE_WIDGET_DIR"] = tempfile.mkdtemp()
+
 import unittest
 from datetime import datetime, timezone
 

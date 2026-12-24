@@ -1,4 +1,10 @@
 """Ports of TOTPTests and TelegramTextTests."""
+import os
+import tempfile
+
+# First: the tests never touch the real settings, however they are started.
+os.environ["CUBE_HUB_CONFIG"] = os.environ["CUBE_WIDGET_DIR"] = tempfile.mkdtemp()
+
 import unittest
 
 from cubehub import constants as C

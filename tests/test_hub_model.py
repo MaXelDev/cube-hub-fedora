@@ -1,4 +1,10 @@
 """Order, themes and drops of the Hub's list."""
+import os
+import tempfile
+
+# First: the tests never touch the real settings, however they are started.
+os.environ["CUBE_HUB_CONFIG"] = os.environ["CUBE_WIDGET_DIR"] = tempfile.mkdtemp()
+
 import unittest
 
 from cubehub import hub_model as M
