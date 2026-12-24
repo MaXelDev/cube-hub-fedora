@@ -3,13 +3,12 @@
 //
 // Set `mood` from outside; a single loop (the "director") plays the sequences and only looks
 // at `mood` at clean points: centered frame with eyes open, end of a jump, end of a breath,
-// end of the falling-asleep or waking-up sequence. Pure GLib: also runs in the test harness.
+// end of the falling-asleep or waking-up sequence. 
 
-import GLib from 'gi://GLib';
 
 import {Cube as C, Sound} from './constants.js';
 
-const now = () => GLib.get_monotonic_time() / 1e6;
+const now = () => performance.now() / 1000;
 
 export class CubeAnimator {
     // mood: sleeping | working | waiting | celebrating | done
@@ -37,7 +36,7 @@ export class CubeAnimator {
     destroy() {
         this._alive = false;
         for (const id of this._timeouts)
-            GLib.source_remove(id);
+            clearTimeout(id);
         this._timeouts.clear();
         this._resume();
     }
@@ -321,11 +320,10 @@ export class CubeAnimator {
 
     _sleep(seconds) {
         return new Promise(resolve => {
-            const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, Math.max(1, Math.round(seconds * 1000)), () => {
+            const id = setTimeout(() => {
                 this._timeouts.delete(id);
                 resolve();
-                return GLib.SOURCE_REMOVE;
-            });
+            }, seconds * 1000);
             this._timeouts.add(id);
         });
     }
@@ -338,13 +336,12 @@ export class CubeAnimator {
             const waiter = {resolve, id: 0};
             this._waiter = waiter;
             if (timeout !== null) {
-                waiter.id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, Math.max(1, Math.round(timeout * 1000)), () => {
+                waiter.id = setTimeout(() => {
                     this._timeouts.delete(waiter.id);
                     waiter.id = 0;
                     if (this._waiter === waiter)
                         this._resume();
-                    return GLib.SOURCE_REMOVE;
-                });
+                }, timeout * 1000);
                 this._timeouts.add(waiter.id);
             }
         });
@@ -356,7 +353,7 @@ export class CubeAnimator {
         if (!w)
             return;
         if (w.id) {
-            GLib.source_remove(w.id);
+            clearTimeout(w.id);
             this._timeouts.delete(w.id);
         }
         w.resolve();

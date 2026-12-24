@@ -1,7 +1,6 @@
 // Small animation helpers: springs like SwiftUI's `.smooth`, fades, easing curves.
-import GLib from 'gi://GLib';
 
-export const now = () => GLib.get_monotonic_time() / 1e6;
+export const now = () => performance.now() / 1000;
 
 export const easeInOut = x => x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
 export const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;

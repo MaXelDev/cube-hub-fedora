@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' cube:; style-src 'self' cube: 'unsafe-inline'; img-src 'self' cube: data:">
+<title>Cube Hub</title>
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="hub.css">
+<script src="qwebchannel.js"></script>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="vendor/addon-web-links.js"></script>
+<script src="vendor/addon-unicode11.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+  <div id="scroll"><div id="list"></div></div>
+  <footer><button id="add-theme" title="Créer un nouveau thème pour ranger les sessions"><span>Thème</span></button></footer>
+</aside>
+<div id="splitter"></div>
+<main>
+  <nav>
+    <button id="new" title="Nouvelle session Claude (Ctrl+Maj+N)"></button>
+    <span class="title">Cube Hub</span>
+    <button id="widget"></button>
+    <span class="pill"><button id="volume" title="Volume des sons du cube"></button><button id="settings" title="Réglages (Ctrl+,)"></button></span>
+  </nav>
+  <header id="header"></header>
+  <section id="terminals"></section>
+  <section id="page"></section>
+</main>
+<div id="volume-popover" hidden>
+  <div class="line"><b>Volume des sons</b><span id="percent"></span></div>
+  <input id="slider" type="range" min="0" max="1" step="0.01">
+  <hr>
+  <label class="line"><span>Sons de l'app</span><input id="sounds" class="switch" type="checkbox"></label>
+</div>
+<script type="module" src="hub.js"></script>
+</body>
+</html>
