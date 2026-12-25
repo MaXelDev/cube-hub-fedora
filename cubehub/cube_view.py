@@ -210,7 +210,9 @@ class Icon(Gtk.DrawingArea):
 
     def _draw(self, area, cr, w, h):
         cr.set_source_rgba(*rgba(self.color))
-        self.paint(cr, min(w, h))
+        size = min(self.size, w, h)
+        cr.translate((w - size) / 2, (h - size) / 2)   # rows and buttons may stretch the area
+        self.paint(cr, size)
 
 
 def stack_icon(filled):
